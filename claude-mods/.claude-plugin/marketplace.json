@@ -1,0 +1,13 @@
+{
+  "name": "takumi009-mods",
+  "owner": {
+    "name": "takumi009"
+  },
+  "plugins": [
+    {
+      "name": "usage-bars",
+      "source": "./usage-bars",
+      "description": "入力欄の上に Claude と Codex の5時間枠と週間枠の残りを棒で常時表示する"
+    }
+  ]
+}

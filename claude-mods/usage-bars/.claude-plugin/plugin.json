@@ -1,0 +1,38 @@
+{
+  "name": "usage-bars",
+  "version": "0.2.2",
+  "description": "入力欄の上に Claude と Codex の5時間枠と週間枠の残りを棒で常時表示する",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "warnBelow": {
+      "type": "number",
+      "title": "黄色にする残り（%）",
+      "description": "残りがこの値以下で黄色",
+      "default": 30
+    },
+    "dangerBelow": {
+      "type": "number",
+      "title": "赤にする残り（%）",
+      "description": "残りがこの値以下で赤",
+      "default": 10
+    },
+    "utcOffsetHours": {
+      "type": "number",
+      "title": "時差（UTC から何時間）",
+      "description": "リセット時刻の表示に使う。日本は 9",
+      "default": 9
+    },
+    "codexCache": {
+      "type": "string",
+      "title": "Codex の使用率の保存先",
+      "description": "takumi009-ai-env の usage-fetch が1分ごとに書くファイル。~/ はホーム。空にすると Codex を出さない",
+      "default": "~/.cache/claude-codex-usage/codex-cache.json"
+    },
+    "staleMinutes": {
+      "type": "number",
+      "title": "Codex の値を古いとみなす分数",
+      "description": "最後の取得からこの分数を超えたら「古い値」と添える",
+      "default": 10
+    }
+  }
+}

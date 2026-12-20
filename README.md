@@ -37,6 +37,10 @@ dotfiles/
 │   ├── layout-enforce.sh          One-shot pane-width enforcement (e.g. right after spawning a teammate)
 │   ├── lib-layout.sh              Shared pane-width logic (sourced by layout-enforce.sh / show-review.sh)
 │   └── show-review.sh             Shows a deliverable (Markdown/HTML/URL) in a review pane
+├── claude-mods/                   Claude Code mods (a local plugin marketplace)
+│   └── usage-bars/                Remaining 5-hour / weekly Claude and Codex limits as bars above the prompt
+│                                  (Codex figures come from takumi009-ai-env's usage-fetch.sh cache)
+│                                  Install: claude plugin marketplace add ./claude-mods && claude plugin install usage-bars@takumi009-mods
 ├── ghostty/                       Ghostty terminal config
 │   └── config
 ├── hammerspoon/                   Keychron mouse / Nape Pro trackball -> AI terminal control
@@ -174,6 +178,10 @@ dotfiles/
 │   ├── layout-enforce.sh          ペイン幅の単発矯正（チームメイト起動直後等）
 │   ├── lib-layout.sh              ペイン幅ロジック共通部（layout-enforce.sh / show-review.shからsource）
 │   └── show-review.sh             成果物（Markdown/HTML/URL）をレビュー用ペインに表示
+├── claude-mods/                   Claude Code の拡張部品（手元のマーケットプレイス）
+│   └── usage-bars/                入力欄の上に Claude と Codex の5時間枠・週間枠の残りを棒で表示
+│                                  （Codex の値は takumi009-ai-env の usage-fetch.sh のキャッシュを読む）
+│                                  導入: claude plugin marketplace add ./claude-mods && claude plugin install usage-bars@takumi009-mods
 ├── ghostty/                       Ghosttyターミナル設定
 │   └── config
 ├── hammerspoon/                   Keychronマウス／Nape Proトラックボール → AI端末制御
