@@ -1,9 +1,9 @@
 # claude-teams (cmux) — cmux resolves the claude binary itself for this
 # subcommand instead of going through cmux-claude-wrapper, so it never gets
 # the wrapper's hook injection (no turn-completion notification). Inject the
-# same hooks explicitly via --settings; see
-# ~/Workspace/Tools/dotfiles/cmux/claude-teams-entry.sh for the full rationale/fallback
-# this mirrors.
+# same hooks explicitly via --settings. claude-cmux-hooks.json is a manual copy of
+# HOOKS_JSON in cmux-claude-wrapper, so it can drift when cmux updates. A caller's own
+# --settings wins, because claude-teams does not merge several of them.
 cct() {
     local hooks="$HOME/Workspace/Tools/dotfiles/cmux/claude-cmux-hooks.json"
     local cmux_bin="${CMUX_BUNDLED_CLI_PATH:-cmux}"

@@ -57,10 +57,8 @@ append_zsh_aliases_source() {
 link hammerspoon/init.lua        "$HOME/.hammerspoon/init.lua"
 link hammerspoon/nape_pro        "$HOME/.hammerspoon/nape_pro"
 link ghostty/config              "$HOME/.config/ghostty/config"
-link cmux/claude-teams-launch.sh     "$HOME/.local/bin/cmux-teams"
 # cmux 本体設定（通知フィルタ等）
 link cmux/cmux.json                  "$HOME/.config/cmux/cmux.json"
-chmod +x "$DIR/cmux/claude-teams-launch.sh" "$DIR/cmux/claude-teams-entry.sh"
 
 append_zsh_aliases_source
 

@@ -19,12 +19,7 @@ Environment: macOS (Apple Silicon)
 dotfiles/
 ├── cmux/                          cmux (AI-terminal multiplexer) integration
 │   ├── cmux.json                  cmux app config: notification filtering
-│   ├── claude-cmux-hooks.json     Claude Code hooks (turn-completion notify, feed log, etc.), injected via --settings
-│   ├── claude-teams-launch.sh     Launches cmux + starts/attaches the Agent Teams "Supervisor" workspace
-│   ├── claude-teams-entry.sh      Session picker (new vs. resume) invoked by claude-teams-launch.sh
-│   ├── layout-enforce.sh          One-shot pane-width enforcement (e.g. right after spawning a teammate)
-│   ├── lib-layout.sh              Shared pane-width logic (sourced by layout-enforce.sh / show-review.sh)
-│   └── show-review.sh             Shows a deliverable (Markdown/HTML/URL) in a review pane
+│   └── claude-cmux-hooks.json     Claude Code hooks (turn-completion notify, feed log, etc.), injected via --settings
 ├── claude-mods/                   Claude Code mods (a local plugin marketplace)
 │   └── usage-bars/                Remaining 5-hour / weekly Claude and Codex limits as bars above the prompt
 │                                  (Codex figures come from takumi009-ai-env's usage-fetch.sh cache)
@@ -56,11 +51,10 @@ dotfiles/
 | `hammerspoon/init.lua` | `~/.hammerspoon/init.lua` | symlink |
 | `hammerspoon/nape_pro/` | `~/.hammerspoon/nape_pro` | symlink (directory) |
 | `ghostty/config` | `~/.config/ghostty/config` | symlink |
-| `cmux/claude-teams-launch.sh` | `~/.local/bin/cmux-teams` | symlink |
 | `cmux/cmux.json` | `~/.config/cmux/cmux.json` | symlink |
 | `zsh/aliases.zsh` | end of `~/.zshrc` | **idempotent append** of a source line, not a symlink (see below) |
 
-A few `cmux/` scripts are *not* symlinked individually: `claude-cmux-hooks.json`, `claude-teams-entry.sh`, `layout-enforce.sh`, `lib-layout.sh`, `show-review.sh`, `cmux-dock-guard/cmux-dock-guard.sh`, `cmux-next-watch/cmux-next-watch.sh`, `cmux-task-watch/cmux-task-watch.sh`. They're invoked directly from this repo's path (by `dock.json` commands, the `cct` alias's `--settings` flag, `claude-teams-launch.sh`'s sibling-script resolution, or the `cmux-dock-guard` LaunchAgent's `ProgramArguments`), which assumes the repo lives at `~/Workspace/Tools/dotfiles`. `dock.json`'s Project, Task, and Usage panes point directly at `$HOME/Workspace/Tools/dotfiles/cmux/cmux-next-watch/cmux-next-watch.sh`, `$HOME/Workspace/Tools/dotfiles/cmux/cmux-task-watch/cmux-task-watch.sh`, and `$HOME/Workspace/Tools/dotfiles/cmux/cmux-usage-watch.sh`; Project and Task each receive a supply-side frame from the separate `takumi009-ai-env` repo (see `cmux/cmux-task-watch/README.md` / `cmux/cmux-next-watch/README.md`), and Usage reads the cache JSON that `takumi009-ai-env`'s `usage/executor/usage-fetch.sh` writes — no `~/Workspace/Tools/` symlink is created or required for any of the three panes. The old dedicated `claude-codex-usage` repo that used to hold `cmux-usage-watch.sh` and its LaunchAgent is retired.
+`cmux/claude-cmux-hooks.json` is *not* symlinked: `cct` reads it by its path in this repo.
 
 ### zsh: append, not symlink
 `zsh/aliases.zsh` defines `cct`. Instead of symlinking a whole `.zshrc` (which would clobber machine-specific setup like `anyenv`/`compinit`), `install.sh` idempotently appends a single marked source line (`# dotfiles-managed`) to the end of `~/.zshrc`. Existing `~/.zshrc` content is never modified or reordered, and re-running `install.sh` does not duplicate the line.
@@ -92,7 +86,7 @@ Hammerspoon configuration for controlling AI terminals with Keychron mouse butto
 - Ghostty does not support end-of-line comments (write comments on their own lines)
 
 ### cmux/
-Integration with the [`cmux`](https://cmux.com) terminal: notification filtering (`cmux.json`), an Agent Teams launcher (`cmux-teams` -> `claude-teams-launch.sh`), and pane-layout helpers.
+Integration with the [`cmux`](https://cmux.com) terminal: notification filtering (`cmux.json`), and the hook settings `cct` injects (`claude-cmux-hooks.json`).
 
 ### zsh/
 `cct` (`cd ~/Workspace && cmux claude-teams ...`, with cmux notification-hook and `--teammate-mode in-process` injection unless the caller already passed one of those flags). See [zsh: append, not symlink](#zsh-append-not-symlink) above for how it gets wired into `~/.zshrc`.
@@ -134,12 +128,7 @@ AI 作業（Claude Code / Codex）まわりの macOS 設定ファイル集。
 dotfiles/
 ├── cmux/                          cmux（AI端末マルチプレクサ）統合
 │   ├── cmux.json                  cmuxアプリ設定: 通知フィルタ
-│   ├── claude-cmux-hooks.json     Claude Code フック（ターン完了通知・feedログ等）。--settingsで注入
-│   ├── claude-teams-launch.sh     cmuxを起動しAgent Teamsの「Supervisor」ワークスペースを開始/復帰
-│   ├── claude-teams-entry.sh      claude-teams-launch.shから呼ばれるセッション選択（新規/再開）
-│   ├── layout-enforce.sh          ペイン幅の単発矯正（チームメイト起動直後等）
-│   ├── lib-layout.sh              ペイン幅ロジック共通部（layout-enforce.sh / show-review.shからsource）
-│   └── show-review.sh             成果物（Markdown/HTML/URL）をレビュー用ペインに表示
+│   └── claude-cmux-hooks.json     Claude Code フック（ターン完了通知・feedログ等）。--settingsで注入
 ├── claude-mods/                   Claude Code の拡張部品（手元のマーケットプレイス）
 │   └── usage-bars/                入力欄の上に Claude と Codex の5時間枠・週間枠の残りを棒で表示
 │                                  （Codex の値は takumi009-ai-env の usage-fetch.sh のキャッシュを読む）
@@ -171,11 +160,10 @@ dotfiles/
 | `hammerspoon/init.lua` | `~/.hammerspoon/init.lua` | symlink |
 | `hammerspoon/nape_pro/` | `~/.hammerspoon/nape_pro` | symlink（ディレクトリ）|
 | `ghostty/config` | `~/.config/ghostty/config` | symlink |
-| `cmux/claude-teams-launch.sh` | `~/.local/bin/cmux-teams` | symlink |
 | `cmux/cmux.json` | `~/.config/cmux/cmux.json` | symlink |
 | `zsh/aliases.zsh` | `~/.zshrc` 末尾 | **冪等追記**（symlinkではない。後述）|
 
-`cmux/` の一部スクリプト（`claude-cmux-hooks.json`・`claude-teams-entry.sh`・`layout-enforce.sh`・`lib-layout.sh`・`show-review.sh`・`cmux-dock-guard/cmux-dock-guard.sh`・`cmux-next-watch/cmux-next-watch.sh`・`cmux-task-watch/cmux-task-watch.sh`）は個別にsymlinkされない。`dock.json`のコマンド・`cct`エイリアスの`--settings`・`claude-teams-launch.sh`の隣接スクリプト解決・`cmux-dock-guard` LaunchAgentの`ProgramArguments`から、リポジトリのパス（`~/Workspace/Tools/dotfiles`に置かれている前提）を直接参照して使われる。`dock.json`のProject・Task・Usageの3枠は `$HOME/Workspace/Tools/dotfiles/cmux/cmux-next-watch/cmux-next-watch.sh`・`$HOME/Workspace/Tools/dotfiles/cmux/cmux-task-watch/cmux-task-watch.sh`・`$HOME/Workspace/Tools/dotfiles/cmux/cmux-usage-watch.sh` を直接指す。Project・Taskは別リポジトリ`takumi009-ai-env`から供給側のフレームを受け取って描くだけ（詳細は`cmux/cmux-task-watch/README.md`・`cmux/cmux-next-watch/README.md`）、Usageは同じく`takumi009-ai-env`の`usage/executor/usage-fetch.sh`が書くキャッシュJSONを読むだけで、3枠ともに`~/Workspace/Tools/`のsymlinkは作らない・要らない。`cmux-usage-watch.sh`と対応するLaunchAgentを持っていた旧・専用リポジトリ`claude-codex-usage`は退役済み。
+`cmux/claude-cmux-hooks.json` はsymlinkしません。`cct` がこのリポジトリ内のパスを直接読みます。
 
 ### zsh: symlinkではなく追記
 `zsh/aliases.zsh` は `cct` を定義する。`.zshrc` 全体をsymlinkすると `anyenv`/`compinit` 等マシン固有の設定を壊すため、`install.sh` は目印コメント（`# dotfiles-managed`）付きのsource行1行だけを `~/.zshrc` 末尾へ冪等に追記する。既存の `~/.zshrc` 内容は一切変更・並べ替えせず、再実行しても二重追記しない。
@@ -207,7 +195,7 @@ Keychron マウスのボタンで AI 端末を制御する Hammerspoon 設定。
 - ※ Ghostty は行末コメント非対応（コメントは独立行に書く）
 
 ### cmux/
-[`cmux`](https://cmux.com) ターミナルとの統合。通知フィルタ（`cmux.json`）、Agent Teamsランチャー（`cmux-teams` → `claude-teams-launch.sh`）、ペインレイアウト補助スクリプト群。
+[`cmux`](https://cmux.com) ターミナルとの統合。通知フィルタ（`cmux.json`）と、`cct` が注入するフック設定（`claude-cmux-hooks.json`）。
 
 ### zsh/
 `cct`（`cd ~/Workspace && cmux claude-teams ...`。呼び出し側が該当フラグを渡していなければcmux通知フックと`--teammate-mode in-process`を注入）を定義。`~/.zshrc` への配線方式は上の[「zsh: symlinkではなく追記」](#zsh-symlinkではなく追記)参照。
