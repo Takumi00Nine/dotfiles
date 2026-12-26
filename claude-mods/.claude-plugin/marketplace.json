@@ -8,6 +8,11 @@
       "name": "usage-bars",
       "source": "./usage-bars",
       "description": "入力欄の上に Claude と Codex の5時間枠と週間枠の残りを棒で常時表示する"
+    },
+    {
+      "name": "worklist",
+      "source": "./worklist",
+      "description": "入力欄の上に、この会話の作業全体の一覧（残りと終わった数）を常時表示する"
     }
   ]
 }

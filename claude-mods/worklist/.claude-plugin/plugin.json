@@ -1,0 +1,20 @@
+{
+  "name": "worklist",
+  "version": "0.1.0",
+  "description": "入力欄の上に、この会話の作業全体の一覧（残りと終わった数）を常時表示する",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "folder": {
+      "type": "string",
+      "title": "作業一覧の置き場",
+      "description": "takumi009-ai-env の worklist-remind が読むのと同じフォルダ。~/ はホーム",
+      "default": "~/.claude/logs/worklist"
+    },
+    "refreshSeconds": {
+      "type": "number",
+      "title": "読み直す間隔（秒）",
+      "description": "一覧のファイルをこの秒数ごとに読み直す",
+      "default": 3
+    }
+  }
+}
